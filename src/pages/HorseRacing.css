@@ -1,0 +1,568 @@
+.horse-racing-container {
+  min-height: calc(100vh - 100px);
+  padding: 20px;
+  background: 
+    linear-gradient(to bottom, #1a1a2e 0%, #0f4c29 50%, #1a1a2e 100%);
+}
+
+/* Efectos de victoria */
+.victory-celebration {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.victory-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 5rem;
+  font-weight: bold;
+  background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+  animation: victory-pulse 1s ease-in-out infinite;
+}
+
+@keyframes victory-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.trophy-particle {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle, #ffd700, #ff8c00);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+/* Partículas de polvo */
+.dust-particle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, rgba(139, 69, 19, 0.6), rgba(101, 67, 33, 0.3));
+  border-radius: 50%;
+  bottom: 10px;
+  pointer-events: none;
+}
+
+/* Líneas de velocidad */
+.speed-lines {
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 25px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7));
+  box-shadow: 
+    0 -5px 0 rgba(255, 255, 255, 0.5),
+    0 5px 0 rgba(255, 255, 255, 0.5);
+}
+
+.horse-racing-header {
+  max-width: 1400px;
+  margin: 0 auto 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.race-track {
+  max-width: 1400px;
+  margin: 0 auto 40px;
+  background: linear-gradient(to bottom, #2d5016 0%, #1a3d0f 100%);
+  border: 4px solid var(--color-primary);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: var(--shadow-dark);
+  position: relative;
+}
+
+.track-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+}
+
+.track-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.track-weather {
+  font-size: 18px;
+  color: var(--color-gray);
+  font-weight: 500;
+}
+
+.track-lanes {
+  position: relative;
+  min-height: 400px;
+}
+
+.lane {
+  display: grid;
+  grid-template-columns: 50px 1fr 200px;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.lane:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2);
+}
+
+.lane-number {
+  width: 40px;
+  height: 40px;
+  background: var(--gradient-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--color-dark);
+  font-family: 'Cinzel', serif;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.lane-track {
+  position: relative;
+  height: 60px;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 10px,
+      transparent 10px,
+      transparent 20px
+    ),
+    linear-gradient(to right, #2d5016 0%, #3d6d1f 50%, #2d5016 100%);
+  border-radius: 30px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  overflow: visible;
+}
+
+.track-markers {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  pointer-events: none;
+}
+
+.marker {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.horse-icon {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+.horse-emoji {
+  font-size: 28px;
+  animation: gallop 0.3s infinite;
+}
+
+@keyframes gallop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.winner-flag {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 40px;
+  z-index: 20;
+}
+
+.lane-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.horse-name {
+  font-size: 20px;
+  font-weight: 700;
+  font-family: 'Cinzel', serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.horse-odds {
+  font-size: 16px;
+  color: var(--color-primary);
+  font-weight: 600;
+  background: rgba(212, 175, 55, 0.1);
+  padding: 4px 12px;
+  border-radius: 6px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.finish-line {
+  position: absolute;
+  right: 30px;
+  top: 80px;
+  bottom: 30px;
+  width: 6px;
+  background: repeating-linear-gradient(
+    0deg,
+    white 0px,
+    white 15px,
+    black 15px,
+    black 30px
+  );
+  border-radius: 3px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.betting-area {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.horse-selection {
+  margin-bottom: 30px;
+}
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 20px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.horse-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.horse-card {
+  background: var(--gradient-luxury);
+  border: 3px solid transparent;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.horse-card:not(.disabled):hover {
+  transform: translateY(-5px);
+  border-color: var(--color-accent);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+}
+
+.horse-card.selected {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-intense);
+  transform: scale(1.05);
+}
+
+.horse-card.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.horse-card-header {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 100%);
+  border-top: 6px solid;
+  position: relative;
+  overflow: hidden;
+}
+
+.horse-card-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.horse-card:hover .horse-card-header::before {
+  left: 100%;
+}
+
+.horse-card-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  border: 4px solid white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.horse-card-body {
+  padding: 20px;
+  text-align: center;
+}
+
+.horse-card-name {
+  font-size: 20px;
+  font-weight: 700;
+  font-family: 'Cinzel', serif;
+  color: var(--color-light);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.horse-card-odds {
+  font-size: 16px;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.selected-badge {
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: var(--gradient-gold);
+  color: var(--color-dark);
+  font-weight: 700;
+  border-radius: 20px;
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.5);
+}
+
+.chip-selection-area {
+  margin-bottom: 30px;
+  background: var(--gradient-luxury);
+  padding: 30px;
+  border-radius: 16px;
+  border: 2px solid var(--color-primary);
+  box-shadow: var(--shadow-dark);
+}
+
+.chips-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.chip-bet-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.chip-bet-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.chip-bet-btn:hover:not(:disabled) {
+  transform: scale(1.15) translateY(-10px);
+}
+
+.chip-bet-btn.selected .chip-face-racing {
+  transform: scale(1.1);
+  box-shadow: 
+    0 0 30px rgba(52, 152, 219, 0.6),
+    0 4px 15px rgba(0, 0, 0, 0.3);
+  border-color: #3498db;
+}
+
+.chip-face-racing {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: var(--gradient-luxury);
+  border: 5px solid #3498db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #3498db;
+  box-shadow: 
+    0 6px 20px rgba(52, 152, 219, 0.4),
+    inset 0 0 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  font-family: 'Cinzel', serif;
+  transition: all 0.3s ease;
+}
+
+.chip-face-racing::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px dashed #3498db;
+}
+
+.race-controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.control-btn {
+  padding: 18px 48px;
+  font-size: 20px;
+  font-weight: 700;
+  font-family: 'Cinzel', serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+  color: white;
+  border: 2px solid #27ae60;
+}
+
+.start-btn:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 30px rgba(46, 204, 113, 0.6);
+}
+
+.start-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.reset-btn {
+  background: var(--gradient-gold);
+  color: var(--color-dark);
+  border: 2px solid var(--color-accent);
+}
+
+.reset-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-intense);
+}
+
+.control-btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .horse-racing-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .track-header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .lane {
+    grid-template-columns: 40px 1fr;
+    gap: 10px;
+  }
+
+  .lane-info {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .horse-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .chips-grid {
+    gap: 15px;
+  }
+
+  .chip-face-racing {
+    width: 70px;
+    height: 70px;
+    font-size: 16px;
+  }
+
+  .control-btn {
+    width: 100%;
+  }
+}
